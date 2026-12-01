@@ -1,0 +1,13 @@
+*.apk
+*.tar
+*.tar.gz
+*.tar.xz
+*.idsig
+ex/
+rootfs/
+manifest.json
+*.jks
+*.keystore
+__pycache__/
+patches/local-policy-block.md
+patches/extra/
