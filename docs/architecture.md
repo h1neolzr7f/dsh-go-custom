@@ -1,5 +1,15 @@
 # 架构与打包机制说明
 
+```mermaid
+flowchart LR
+    APK["Upstream dsh-Go APK"] --> EX["Extract assets/runtime/*"]
+    EX --> PP["patch-prompt.py\n(renderPrompt() + node --check)"]
+    PP --> RP["repack.py\n(Per-member GNU tar + /opt/dsh-go/* + xz -T0)"]
+    RP --> BM["bump-runtime.py\n(5 Manifest Checksums + schema 1/2)"]
+    BM --> SW["swap-entries.py + zipalign + apksigner"]
+    SW --> VF["verify-apk.py\n(Full tar/manifest/JS/sig gate)"]
+```
+
 ## 1. 提示词渲染出口
 
 由 [tools/patch-prompt.py](../tools/patch-prompt.py) 幂等注入到运行环境中的：
