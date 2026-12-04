@@ -1,5 +1,6 @@
 # DSH Go Custom Builder & Migration Kit
 
+[![CI](https://github.com/h1neolzr7f/dsh-go-custom/actions/workflows/ci.yml/badge.svg)](https://github.com/h1neolzr7f/dsh-go-custom/actions/workflows/ci.yml)
 基于 [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go)（AGPL-3.0）的本地定制构建工具链、预编译发行包与跨版本无损用户数据迁移套件：
 
 - **统一系统提示词注入出口**：在 `dsh-system-prompt` 的 `renderPrompt()` 渲染出口注入自定义人格/工作规范，所有预设与子代理一致生效；仓库附带去油腻、自然对话风格的示例人设模板，可自由替换为任意自定义文本。
